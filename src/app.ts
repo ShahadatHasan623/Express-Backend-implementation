@@ -1,8 +1,19 @@
-import express, { type Application, type Request, type Response } from "express"
-const app:Application = express()
+import express, {
+  type Application,
+  type Request,
+  type Response,
+} from "express";
+import { logger } from "./middleware/logger";
+import { globalErrorHandler } from "./middleware/globalErrorHandler";
+const app: Application = express();
 
-app.get('/', (req:Request, res:Response) => {
-  res.send('Hello World!')
-})
+app.use(express.json());
+app.use(logger);
 
-export default app
+app.get("/", (req: Request, res: Response) => {
+  res.send("Hello World!");
+});
+
+// Global Error Handling Middleware
+app.use(globalErrorHandler);
+export default app;
