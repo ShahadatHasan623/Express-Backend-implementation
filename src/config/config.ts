@@ -4,7 +4,7 @@ dotenv.config({quiet:true})
 
 const config={
     port :process.env.PORT,
-    database_connection :process.env.DATABASE_CONNECTION_SECRET
+    database_connection :process.env.DATABASE_CONNECTION_SECRET as string
 }
 
 export default config
